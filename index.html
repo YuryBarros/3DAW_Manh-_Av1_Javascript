@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo Corporativo - Protótipo JS</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Jogo Corporativo</h1>
+
+  <nav>
+    <button onclick="mostrarSecao('usuarios')">Usuários</button>
+    <button onclick="mostrarSecao('perguntas')">Perguntas</button>
+  </nav>
+
+  <section id="usuarios" class="secao">
+    <h2>Cadastro de Usuários</h2>
+    <form id="formUsuario">
+      <input type="hidden" id="idUsuario">
+      <label>Nome: <input type="text" id="nomeUsuario" required></label>
+      <label>Email: <input type="email" id="emailUsuario" required></label>
+      <button type="submit">Salvar</button>
+    </form>
+    <h3>Usuários Cadastrados</h3>
+    <table id="tabelaUsuarios"></table>
+  </section>
+
+  <section id="perguntas" class="secao" style="display:none;">
+    <h2>Perguntas</h2>
+    <form id="formPergunta">
+      <input type="hidden" id="idPergunta">
+      <label>Pergunta: <input type="text" id="textoPergunta" required></label>
+      <label>Tipo:
+        <select id="tipoPergunta">
+          <option value="texto">Texto</option>
+          <option value="multipla">Múltipla Escolha</option>
+        </select>
+      </label>
+      <button type="submit">Salvar</button>
+    </form>
+
+    <h3>Respostas (apenas para múltipla escolha)</h3>
+    <div id="areaRespostas"></div>
+    <button onclick="adicionarResposta()">+ Adicionar Resposta</button>
+
+    <h3>Perguntas Cadastradas</h3>
+    <table id="tabelaPerguntas"></table>
+  </section>
+
+  <script src="usuarios.js"></script>
+  <script src="perguntas.js"></script>
+  <script>
+    function mostrarSecao(secao) {
+      document.querySelectorAll('.secao').forEach(s => s.style.display = 'none');
+      document.getElementById(secao).style.display = 'block';
+    }
+  </script>
+</body>
+</html>
